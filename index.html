@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNIT 1 · Life Stories We Admire — Tiếng Anh 12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,560;0,9..144,650;1,9..144,500&family=IBM+Plex+Mono:wght@500&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F1E7;
+  --paper-2:#EFE9DA;
+  --card:#FFFEFB;
+  --ink:#1C2B2A;
+  --ink-soft:#4B5B58;
+  --teal:#0F3D3E;
+  --teal-2:#175C56;
+  --gold:#B8863A;
+  --gold-light:#E9CE96;
+  --gold-bg:#FBF2DF;
+  --correct:#2E7A4E;
+  --correct-bg:#E5F3E9;
+  --wrong:#AE3A3A;
+  --wrong-bg:#FBEAEA;
+  --line:#DDD4BE;
+  --shadow: 0 1px 2px rgba(28,43,42,.06), 0 6px 20px -8px rgba(28,43,42,.18);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'Source Sans 3', system-ui, sans-serif;
+  font-size:16px;
+  line-height:1.55;
+}
+.ipa{font-family:'IBM Plex Mono', monospace; font-weight:500;}
+h1,h2,h3,.display{font-family:'Fraunces', Georgia, serif;}
+u{text-decoration:none; border-bottom:2.5px solid var(--gold); font-weight:700;}
+
+/* ===== Top masthead ===== */
+.masthead{
+  background: linear-gradient(180deg, var(--teal) 0%, #0C3231 100%);
+  color: #F3EFE1;
+  padding: 34px 20px 30px;
+  position:relative;
+  overflow:hidden;
+}
+.masthead::after{
+  content:"";
+  position:absolute; inset:0;
+  background-image: radial-gradient(circle at 85% 20%, rgba(233,206,150,.16), transparent 45%);
+  pointer-events:none;
+}
+.masthead-inner{max-width:1080px; margin:0 auto; position:relative;}
+.eyebrow{
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12.5px; letter-spacing:.14em; text-transform:uppercase;
+  color: var(--gold-light); margin-bottom:10px; display:flex; align-items:center; gap:10px;
+}
+.eyebrow .dash{width:26px; height:1px; background:var(--gold-light); display:inline-block;}
+.masthead h1{
+  font-size:clamp(28px,4.4vw,44px); font-weight:650; margin:0 0 8px; letter-spacing:-.01em;
+  max-width:16ch;
+}
+.masthead p.sub{
+  color:#C9D6CF; max-width:56ch; margin:0 0 22px; font-size:15.5px;
+}
+.stat-row{display:flex; gap:26px; flex-wrap:wrap;}
+.stat{border-left:2px solid rgba(233,206,150,.4); padding-left:12px;}
+.stat b{display:block; font-family:'Fraunces',serif; font-size:22px; font-weight:600; color:#F3EFE1;}
+.stat span{font-size:12.5px; color:#A9BDB5;}
+
+/* ===== Tabs ===== */
+.tabbar{
+  position:sticky; top:0; z-index:40;
+  background: var(--paper); border-bottom:1px solid var(--line);
+}
+.tabbar-inner{max-width:1080px; margin:0 auto; display:flex; gap:4px; padding:0 20px;}
+.tab-btn{
+  appearance:none; border:none; background:none; cursor:pointer;
+  font-family:'Source Sans 3', sans-serif; font-weight:600; font-size:14.5px;
+  color:var(--ink-soft); padding:15px 14px; border-bottom:3px solid transparent;
+  transition:.15s;
+}
+.tab-btn:hover{color:var(--teal);}
+.tab-btn.active{color:var(--teal); border-bottom-color:var(--gold);}
+
+.wrap{max-width:1080px; margin:0 auto; padding:28px 20px 80px;}
+.view{display:none;}
+.view.active{display:block;}
+
+/* ===== Vocab tab ===== */
+.section-head{margin-bottom:20px;}
+.section-head h2{font-size:24px; margin:0 0 4px;}
+.section-head p{color:var(--ink-soft); margin:0; font-size:14.5px;}
+
+.toggle-row{display:flex; gap:8px; margin-bottom:18px;}
+.toggle-btn{
+  border:1px solid var(--line); background:var(--card); padding:7px 14px; border-radius:20px;
+  font-size:13.5px; font-weight:600; cursor:pointer; color:var(--ink-soft);
+}
+.toggle-btn.active{background:var(--teal); color:#fff; border-color:var(--teal);}
+
+.vocab-grid{
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px;
+}
+.vcard{
+  background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:14px 16px; box-shadow:var(--shadow); cursor:pointer;
+  min-height:92px; display:flex; flex-direction:column; justify-content:center;
+  perspective:800px;
+}
+.vcard .front, .vcard .back{transition:.25s;}
+.vcard .back{display:none;}
+.vcard.flipped .front{display:none;}
+.vcard.flipped .back{display:block;}
+.vcard .word{font-weight:700; font-size:16px; color:var(--teal);}
+.vcard .type-badge{
+  display:inline-block; font-size:10.5px; font-weight:700; text-transform:uppercase;
+  background:var(--gold-bg); color:var(--gold); border-radius:5px; padding:1px 6px; margin-left:7px;
+}
+.vcard .ipa{color:var(--ink-soft); font-size:13px; margin-top:3px;}
+.vcard .meaning{font-size:15px; margin-top:2px;}
+.vcard .hint{font-size:11px; color:#9aa6a2; margin-top:8px;}
+
+.vocab-list{background:var(--card); border:1px solid var(--line); border-radius:12px; overflow:hidden; box-shadow:var(--shadow);}
+.vocab-row{display:grid; grid-template-columns:1.3fr 1.1fr .5fr 1.7fr; gap:10px; padding:10px 16px; border-bottom:1px solid var(--line); align-items:center; font-size:14.5px;}
+.vocab-row:last-child{border-bottom:none;}
+.vocab-row.head{background:var(--paper-2); font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-soft);}
+.vocab-row .word{font-weight:700; color:var(--teal);}
+.vocab-row .ipa{color:var(--ink-soft);}
+.vocab-row .type-badge{display:inline-block; font-size:10.5px; font-weight:700; text-transform:uppercase; background:var(--gold-bg); color:var(--gold); border-radius:5px; padding:1px 6px; width:fit-content;}
+
+.subsection{margin-top:38px;}
+.subsection h3{font-size:19px; margin:0 0 3px;}
+.subsection .desc{color:var(--ink-soft); font-size:14px; margin:0 0 14px;}
+.colloc-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:10px;}
+.colloc-card{background:var(--card); border:1px solid var(--line); border-left:3px solid var(--gold); border-radius:8px; padding:11px 14px; box-shadow:var(--shadow);}
+.colloc-card .phrase{font-weight:700; color:var(--teal); font-size:14.5px;}
+.colloc-card .meaning{font-size:13.5px; color:var(--ink-soft); margin-top:2px; white-space:pre-line;}
+
+.wf-table{width:100%; border-collapse:collapse; background:var(--card); border-radius:12px; overflow:hidden; box-shadow:var(--shadow);}
+.wf-table th{background:var(--teal); color:#F3EFE1; font-size:12px; text-transform:uppercase; letter-spacing:.06em; padding:10px 12px; text-align:left;}
+.wf-table td{padding:12px; border-bottom:1px solid var(--line); font-size:13.5px; vertical-align:top; white-space:pre-line;}
+.wf-table tr:last-child td{border-bottom:none;}
+.wf-table tr:nth-child(even) td{background:#FBF9F3;}
+
+/* ===== Grammar tab ===== */
+.gram-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+@media(max-width:800px){.gram-grid{grid-template-columns:1fr;}}
+.gram-card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px 24px; box-shadow:var(--shadow);}
+.gram-card h3{font-size:19px; color:var(--teal); margin:0 0 14px; padding-bottom:12px; border-bottom:2px solid var(--gold-bg);}
+.gram-card h4{font-size:12.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--gold); margin:16px 0 6px;}
+.gram-card ul{margin:0; padding-left:19px;}
+.gram-card li{margin-bottom:6px; font-size:14.5px;}
+.formula{background:var(--paper-2); border-radius:8px; padding:9px 12px; font-family:'IBM Plex Mono',monospace; font-size:13px; margin-bottom:6px;}
+.gram-example{background:var(--gold-bg); border-radius:8px; padding:10px 13px; font-size:13.5px; margin-top:6px; font-style:italic;}
+.signal-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:4px;}
+.signal-chip{background:var(--paper-2); border-radius:20px; padding:4px 11px; font-size:12.5px; font-weight:600; color:var(--teal);}
+
+/* ===== Practice tab ===== */
+.practice-layout{display:grid; grid-template-columns:250px 1fr; gap:24px; align-items:start;}
+@media(max-width:820px){.practice-layout{grid-template-columns:1fr;}}
+.side-nav{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px; box-shadow:var(--shadow); position:sticky; top:66px;}
+.side-item{
+  display:flex; align-items:center; gap:9px; width:100%; text-align:left; border:none; background:none;
+  padding:10px 11px; border-radius:9px; cursor:pointer; font-family:inherit; font-size:14px; font-weight:600; color:var(--ink-soft);
+  margin-bottom:2px;
+}
+.side-item:hover{background:var(--paper-2);}
+.side-item.active{background:var(--teal); color:#fff;}
+.side-item .ic{font-size:15px;}
+.side-item .badge{
+  margin-left:auto; font-size:11px; font-weight:700; border-radius:20px; padding:2px 8px;
+  background:var(--gold-bg); color:var(--gold);
+}
+.side-item.active .badge{background:rgba(255,255,255,.22); color:#fff;}
+.side-item .badge.perfect{background:var(--correct-bg); color:var(--correct);}
+.side-item.active .badge.perfect{background:rgba(255,255,255,.22); color:#fff;}
+
+.ex-panel{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:26px 28px; box-shadow:var(--shadow);}
+.ex-head{display:flex; justify-content:space-between; align-items:flex-start; gap:14px; margin-bottom:6px; flex-wrap:wrap;}
+.ex-head h2{font-size:21px; margin:0;}
+.ex-instruction{color:var(--ink-soft); font-size:14px; font-style:italic; margin:2px 0 22px;}
+
+.q-block{padding:18px 0; border-bottom:1px solid var(--line);}
+.q-block:first-of-type{padding-top:2px;}
+.q-num{font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--gold); font-weight:700; margin-bottom:6px;}
+.q-text{font-size:15.5px; margin-bottom:12px; line-height:1.6;}
+
+.opt-grid{display:grid; grid-template-columns:1fr 1fr; gap:9px;}
+@media(max-width:520px){.opt-grid{grid-template-columns:1fr;}}
+.opt{
+  display:flex; align-items:flex-start; gap:9px; border:1.5px solid var(--line); border-radius:9px;
+  padding:9px 12px; cursor:pointer; font-size:14.5px; background:#fff; transition:.12s;
+}
+.opt:hover{border-color:var(--gold);}
+.opt .lbl{font-weight:700; color:var(--teal); flex-shrink:0;}
+.opt.selected{border-color:var(--teal); background:var(--paper-2);}
+.opt.correct{border-color:var(--correct); background:var(--correct-bg);}
+.opt.correct .lbl{color:var(--correct);}
+.opt.incorrect{border-color:var(--wrong); background:var(--wrong-bg);}
+.opt.incorrect .lbl{color:var(--wrong);}
+.opt.disabled{cursor:default;}
+
+.blank-input{
+  border:none; border-bottom:2px solid var(--gold); background:var(--gold-bg); border-radius:5px 5px 0 0;
+  font-family:inherit; font-size:14.5px; padding:4px 8px; width:170px; text-align:center; font-weight:600; color:var(--teal);
+}
+.blank-input:focus{outline:none; border-color:var(--teal);}
+.blank-input.correct{background:var(--correct-bg); border-color:var(--correct); color:var(--correct);}
+.blank-input.incorrect{background:var(--wrong-bg); border-color:var(--wrong); color:var(--wrong);}
+select.blank-input{width:auto; min-width:150px;}
+.hint-tag{font-size:11.5px; color:var(--ink-soft); font-style:italic; margin-left:6px;}
+
+.note{
+  margin-top:10px; font-size:13.5px; background:var(--paper-2); border-left:3px solid var(--gold);
+  padding:8px 12px; border-radius:0 8px 8px 0; display:none;
+}
+.note.show{display:block;}
+.correct-answer-tag{font-weight:700; color:var(--correct);}
+
+.bank-shelf{display:flex; flex-wrap:wrap; gap:8px; background:var(--paper-2); border-radius:10px; padding:12px 14px; margin-bottom:20px;}
+.bank-chip{background:#fff; border:1px solid var(--line); border-radius:20px; padding:4px 13px; font-size:13.5px; font-weight:600; color:var(--teal);}
+
+.dialogue-box{background:var(--paper-2); border-radius:10px; padding:14px 16px; margin-bottom:12px;}
+.dialogue-line{font-size:14.5px; margin-bottom:6px;}
+.dialogue-line b{color:var(--teal);}
+
+.passage{background:var(--paper-2); border-radius:12px; padding:20px 22px; margin-bottom:22px; font-size:15px; line-height:1.75;}
+.passage p{margin:0 0 12px;}
+.passage p:last-child{margin-bottom:0;}
+.passage-title{font-family:'Fraunces',serif; font-weight:650; font-size:17px; color:var(--teal); margin-bottom:10px;}
+
+.stamp{
+  display:inline-flex; align-items:center; gap:9px; background:var(--teal); color:#F3EFE1;
+  border-radius:30px; padding:6px 16px 6px 6px; font-size:12.5px; font-weight:700; margin-bottom:14px;
+}
+.stamp .circle{
+  width:26px; height:26px; border-radius:50%; background:var(--gold); color:var(--teal); font-family:'Fraunces',serif;
+  display:flex; align-items:center; justify-content:center; font-weight:700; font-size:13px;
+}
+
+.actions{display:flex; gap:10px; align-items:center; margin-top:22px;}
+.btn{
+  border:none; border-radius:9px; padding:11px 22px; font-weight:700; font-size:14.5px; cursor:pointer;
+  font-family:inherit;
+}
+.btn-primary{background:var(--teal); color:#fff;}
+.btn-primary:hover{background:var(--teal-2);}
+.btn-ghost{background:none; border:1.5px solid var(--line); color:var(--ink-soft);}
+.btn-ghost:hover{border-color:var(--teal); color:var(--teal);}
+.score-pill{
+  margin-left:auto; font-family:'Fraunces',serif; font-weight:650; font-size:15px; background:var(--gold-bg); color:var(--gold);
+  padding:8px 18px; border-radius:20px; display:none;
+}
+.score-pill.show{display:inline-block;}
+
+.disclaimer{
+  background:var(--gold-bg); border:1px solid var(--gold-light); border-radius:12px; padding:14px 18px;
+  font-size:13.5px; color:#6b4f1f; margin-bottom:24px; line-height:1.6;
+}
+.disclaimer b{color:var(--teal);}
+
+footer{text-align:center; padding:30px 20px; color:var(--ink-soft); font-size:12.5px;}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead-inner">
+    <div class="eyebrow"><span class="dash"></span>TIẾNG ANH 12 · GLOBAL SUCCESS · BẢN THỬ NGHIỆM</div>
+    <h1>Unit 1 — Life Stories We Admire</h1>
+    <p class="sub">Trang luyện tập theo format đề thi THPTQG, tổng hợp lại từ tài liệu bạn đã soạn cho Unit 1. Đây là bản demo cho 1 Unit — dùng để hình dung giao diện thật trước khi mở rộng ra toàn bộ chương trình.</p>
+    <div class="stat-row" id="statRow"></div>
+  </div>
+</div>
+
+<div class="tabbar">
+  <div class="tabbar-inner">
+    <button class="tab-btn active" data-view="vocab">Từ vựng</button>
+    <button class="tab-btn" data-view="grammar">Ngữ pháp</button>
+    <button class="tab-btn" data-view="practice">Luyện tập</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ============ VOCAB VIEW ============ -->
+  <div class="view active" id="view-vocab">
+    <div class="section-head">
+      <h2>A. Vocabulary</h2>
+      <p>Toàn bộ từ vựng của Unit 1, gồm phiên âm, từ loại và nghĩa tiếng Việt.</p>
+    </div>
+    <div class="toggle-row">
+      <button class="toggle-btn active" id="btnFlash">🎴 Flashcard</button>
+      <button class="toggle-btn" id="btnList">☰ Danh sách</button>
+    </div>
+    <div id="vocabFlash" class="vocab-grid"></div>
+    <div id="vocabListWrap" class="vocab-list" style="display:none;"></div>
+
+    <div class="subsection">
+      <h3>Cấu trúc &amp; Collocations</h3>
+      <p class="desc">Các cụm từ / cấu trúc thường gặp trong Unit 1.</p>
+      <div class="colloc-grid" id="collocGrid"></div>
+    </div>
+
+    <div class="subsection">
+      <h3>Họ từ (Word family)</h3>
+      <p class="desc">Danh từ – Động từ – Tính từ – Trạng từ liên quan.</p>
+      <table class="wf-table" id="wfTable"></table>
+    </div>
+  </div>
+
+  <!-- ============ GRAMMAR VIEW ============ -->
+  <div class="view" id="view-grammar">
+    <div class="section-head">
+      <h2>B. Grammar</h2>
+      <p>Thì Quá khứ đơn và Quá khứ tiếp diễn.</p>
+    </div>
+    <div class="gram-grid" id="gramGrid"></div>
+  </div>
+
+  <!-- ============ PRACTICE VIEW ============ -->
+  <div class="view" id="view-practice">
+    <div class="section-head">
+      <h2>C. Practice</h2>
+      <p>Chọn dạng bài ở menu bên trái. Làm xong bấm "Nộp bài" để chấm điểm ngay.</p>
+    </div>
+    <div class="disclaimer">
+      <b>Lưu ý quan trọng:</b> File gốc bạn gửi không kèm đáp án. Đáp án dưới đây do tôi tự xác định dựa trên kiến thức tiếng Anh, và đây là bản demo với một phần câu hỏi được chọn lọc (không phải toàn bộ ~300 câu trong file) để minh hoạ đầy đủ các dạng bài. Bạn nên kiểm tra lại đáp án trước khi cho học sinh dùng chính thức — mình có thể cùng rà soát ở bước tiếp theo.
+    </div>
+    <div class="practice-layout">
+      <div class="side-nav" id="sideNav"></div>
+      <div class="ex-panel" id="exPanel"></div>
+    </div>
+  </div>
+
+</div>
+
+<footer>Unit 1 · Life Stories We Admire — bản demo dựng thử cho website luyện thi THPTQG môn Tiếng Anh.</footer>
+
+<script id="unit-data" type="application/json">
+{"vocab": [{"word": "surgeon", "ipa": "/ˈsɜːrdʒən/", "type": "n", "meaning": "bác sĩ phẫu thuật"}, {"word": "surgery", "ipa": "/ˈsɜːdʒəri/", "type": "n", "meaning": "sự mổ, ca phẫu thuật"}, {"word": "resist", "ipa": "/rɪˈzɪst/", "type": "v", "meaning": "chống lại, kháng cự"}, {"word": "resistance", "ipa": "/rɪˈzɪstəns/", "type": "n", "meaning": "sự chống lại, sự kháng cự"}, {"word": "resistant", "ipa": "/rɪˈzɪstənt/", "type": "adj", "meaning": "có tính chống lại, kháng cự"}, {"word": "resistance war", "ipa": "/rizistans wɔ:r/", "type": "np", "meaning": "kháng chiến"}, {"word": "field hospital", "ipa": "/fiːld ˈhɒspɪtəl/", "type": "np", "meaning": "bệnh viện dã chiến"}, {"word": "account", "ipa": "/əˈkaʊnt/", "type": "n", "meaning": "sự tường thuật"}, {"word": "personal account", "ipa": "/ˈpɜːsənl əˈkaʊnt/", "type": "np", "meaning": "lời tường thuật cá nhân, câu chuyện cá nhân"}, {"word": "experience", "ipa": "/ɪkˈspɪərɪəns/", "type": "n", "meaning": "kinh nghiệm, trải nghiệm"}, {"word": "enemy", "ipa": "/ˈɛnəmi/", "type": "n", "meaning": "kẻ thù"}, {"word": "soldier", "ipa": "/ˈsəʊldʒə(r)/", "type": "n", "meaning": "lính, chiến sĩ"}, {"word": "jungle", "ipa": "/ˈdʒʌŋɡəl/", "type": "n", "meaning": "rừng nhiệt đới"}, {"word": "national hero", "ipa": "/ˈnæʃənl ˈhɪəroʊ/", "type": "np", "meaning": "anh hùng dân tộc"}, {"word": "heroic", "ipa": "/hɪˈroʊɪk/", "type": "adj", "meaning": "anh hùng, dũng cảm"}, {"word": "biological", "ipa": "/ˌbaɪəˈlɒdʒɪkəl/", "type": "adj", "meaning": "thuộc về sinh học"}, {"word": "biology", "ipa": "/baɪˈɒlədʒi/", "type": "n", "meaning": "sinh học"}, {"word": "biological parents", "ipa": "/ˌbaɪ.əˈlɑː.dʒɪ.kəl ˈper.ənts/", "type": "np", "meaning": "cha mẹ ruột"}, {"word": "cutting – edge", "ipa": "/ˌkʌtɪŋ ˈɛdʒ/", "type": "adj", "meaning": "tiên tiến, hiện đại"}, {"word": "animation", "ipa": "/ˌænɪˈmeɪʃən/", "type": "n", "meaning": "hoạt hình, hoạt ảnh"}, {"word": "animate", "ipa": "/ˈænɪmeɪt/", "type": "v", "meaning": "làm cho sinh động, hoạt hình hóa"}, {"word": "computer – animated", "ipa": "/kəmˈpjuːtər ˈænɪmeɪtɪd/", "type": "adj", "meaning": ""}, {"word": "full – length", "ipa": "/ˌfʊlˈlɛŋθ/", "type": "adj, adv", "meaning": "toàn bộ thời lượng; dài bằng thân người"}, {"word": "blockbuster", "ipa": "/ˈblɑːkbʌstər/", "type": "n", "meaning": "bom tấn"}, {"word": "pancreatic", "ipa": "/ˌpæŋkrɪˈætɪk/", "type": "adj", "meaning": "(thuộc) tuyến tụy"}, {"word": "visionary", "ipa": "/ˈvɪʒəneri/", "type": "adj", "meaning": "có tầm nhìn"}, {"word": "vision", "ipa": "/ˈvɪʒən/", "type": "n", "meaning": "tầm nhìn"}, {"word": "genius", "ipa": "/ˈdʒiːniəs/", "type": "n", "meaning": "thiên tài"}, {"word": "film industry", "ipa": "/fɪlm ˈɪndəstri/", "type": "np", "meaning": "ngành điện ảnh"}, {"word": "theme park", "ipa": "/ˈθiːm pɑːrk/", "type": "np", "meaning": "công viên giải trí"}, {"word": "magical", "ipa": "/ˈmædʒɪkəl/", "type": "adj", "meaning": "huyền diệu"}, {"word": "magic", "ipa": "/ˈmædʒɪk/", "type": "n", "meaning": "phép thuật"}, {"word": "character", "ipa": "/ˈkærɪktər/", "type": "n", "meaning": "nhân vật"}, {"word": "characterize", "ipa": "/ˈkærɪktəraɪz/", "type": "v", "meaning": "mô tả đặc trưng, đặc điểm"}, {"word": "poem", "ipa": "/poʊəm/", "type": "n", "meaning": "bài thơ"}, {"word": "poetry", "ipa": "/ˈpoʊətri/", "type": "n", "meaning": "thơ ca"}, {"word": "poet", "ipa": "/ˈpoʊət/", "type": "n", "meaning": "nhà thơ, thi sĩ"}, {"word": "poetess", "ipa": "/ˈpoʊətes/", "type": "n", "meaning": "nữ thi sĩ"}, {"word": "poetic", "ipa": "/poʊˈɛtɪk/", "type": "adj", "meaning": "liên quan đến thơ, thơ mộng"}, {"word": "inspiring", "ipa": "/ɪnˈspaɪrɪŋ/", "type": "adj", "meaning": "truyền cảm hứng"}, {"word": "inspire", "ipa": "/ɪnˈspaɪə/", "type": "v", "meaning": "truyền cảm hứng"}, {"word": "innovation", "ipa": "/ˌɪnəˈveɪʃən/", "type": "n", "meaning": "sự đổi mới"}, {"word": "innovative", "ipa": "/ˈɪnəveɪtɪv/", "type": "adj", "meaning": "mang tính đổi mới"}, {"word": "presentation", "ipa": "/ˌprɛzənˈteɪʃən/", "type": "n", "meaning": "bài thuyết trình, trình bày"}, {"word": "present", "ipa": "/prɪˈzɛnt/", "type": "v", "meaning": "trình bày"}, {"word": "determination", "ipa": "/dɪˌtɜːrmɪˈneɪʃən/", "type": "n", "meaning": "sự quyết tâm"}, {"word": "determine", "ipa": "/dɪˈtɜːrmɪn/", "type": "v", "meaning": "quyết tâm; quyết định, xác định"}, {"word": "determined", "ipa": "/dɪˈtɜːrmɪnd/", "type": "adj", "meaning": "được xác định; quyết tâm"}, {"word": "roman empire", "ipa": "/ˈroʊmən ˈɛmpaɪr/", "type": "np", "meaning": "Đế chế La Mã"}, {"word": "defeat", "ipa": "/dɪˈfiːt/", "type": "v", "meaning": "đánh bại"}, {"word": "defeat", "ipa": "/dɪˈfiːt/", "type": "n", "meaning": "sự thất bại"}, {"word": "ambitious", "ipa": "/æmˈbɪʃəs/", "type": "adj", "meaning": "đầy tham vọng"}, {"word": "ambition", "ipa": "/æmˈbɪʃən/", "type": "n", "meaning": "tham vọng"}, {"word": "guitar", "ipa": "/ɡɪˈtɑːr/", "type": "n", "meaning": "đàn ghita"}, {"word": "guitarist", "ipa": "/ɡɪˈtɑːrɪst/", "type": "n", "meaning": "người chơi đàn ghita"}, {"word": "surprise", "ipa": "/sərˈpraɪz/", "type": "n", "meaning": "sự ngạc nhiên; sự sửng sốt"}, {"word": "surprising", "ipa": "/sərˈpraɪzɪŋ/", "type": "adj", "meaning": "làm ngạc nhiên, làm kinh ngạc"}, {"word": "surprisingly", "ipa": "/sərˈpraɪzɪŋli/", "type": "adv", "meaning": "một cách ngạc nhiên, đáng kinh ngạc"}, {"word": "collaborate", "ipa": "/kəˈlæbəreɪt/", "type": "v", "meaning": "cộng tác"}, {"word": "collaboration", "ipa": "/kəˌlæbəˈreɪʃən/", "type": "n", "meaning": "sự cộng tác"}, {"word": "popular", "ipa": "/ˈpɑːpjʊlər/", "type": "adj", "meaning": "phổ biến"}, {"word": "popularity", "ipa": "/ˌpɑːpjʊˈlærəti/", "type": "n", "meaning": "tính phổ biến"}, {"word": "unpopular", "ipa": "/ʌnˈpɑːpjʊlər/", "type": "adj", "meaning": "không phổ biến"}, {"word": "popularize", "ipa": "/ˈpɑː.pjə.lə.raɪz/", "type": "v", "meaning": "làm cho phổ biến"}, {"word": "popularly", "ipa": "/ˈpɑː.pjə.lɚ.li/", "type": "adv", "meaning": "một cách phổ biến"}, {"word": "operate", "ipa": "/ˈɒpəreɪt/", "type": "v", "meaning": "vận hành, phẫu thuật"}, {"word": "operation", "ipa": "/ˌɒpəˈreɪʃn/", "type": "n", "meaning": "ca phẫu thuật; sự vận hành"}, {"word": "operational", "ipa": "/ˌɒpəˈreɪʃənl/", "type": "adj", "meaning": "thuộc hoạt động, vận hành"}, {"word": "devote", "ipa": "/dɪˈvəʊt/", "type": "v", "meaning": "cống hiến"}, {"word": "devotion", "ipa": "/dɪˈvəʊʃn/", "type": "n", "meaning": "sự cống hiến"}, {"word": "devoted", "ipa": "/dɪˈvəʊtɪd/", "type": "adj", "meaning": "tận tâm, tận tụy"}, {"word": "admire", "ipa": "/ədˈmaɪər/", "type": "v", "meaning": "ngưỡng mộ"}, {"word": "respect", "ipa": "/rɪˈspekt/", "type": "n", "meaning": "sự tôn trọng; tôn trọng"}, {"word": "respect", "ipa": "", "type": "v", "meaning": "tôn trọng ai/cái gì"}, {"word": "base", "ipa": "/beɪs/", "type": "v", "meaning": "dựa vào"}, {"word": "famous", "ipa": "/ˈfeɪməs/", "type": "adj", "meaning": "nổi tiếng"}, {"word": "succeed", "ipa": "/səkˈsiːd/", "type": "v", "meaning": "thành công"}, {"word": "success", "ipa": "/səkˈses/", "type": "n", "meaning": "sự thành công"}, {"word": "successful", "ipa": "/səkˈsesfl/", "type": "adj", "meaning": "thành công"}], "colloc": [{"phrase": "volunteer to do sth", "meaning": "tình nguyện làm việc gì đó"}, {"phrase": "at the age of", "meaning": "ở độ tuổi"}, {"phrase": "work as sth", "meaning": "làm công việc gì"}, {"phrase": "show/express one's love for sb/sth", "meaning": "thể hiện tình yêu dành cho ai đó/cái gì đó"}, {"phrase": "do one's duty", "meaning": "thực hiện nghĩa vụ/bổn phận"}, {"phrase": "save sb/sth from sb/sth/doing sth", "meaning": "cứu ai/cái gì khỏi ai/gì/làm điều gì"}, {"phrase": "be translated into sth", "meaning": "được dịch sang ngôn ngữ gì"}, {"phrase": "devote one's life to sth/doing sth\ndevote sth to sb/sth\ndevoted to sth/sb", "meaning": "cống hiến cả cuộc đời cho việc gì/làm việc gì\ndành cái gì cho ai/cái gì\ntận tâm với ai/cái gì"}, {"phrase": "save one's life", "meaning": "cứu mạng ai"}, {"phrase": "finish doing sth", "meaning": "hoàn thành việc gì đó"}, {"phrase": "attend school/college", "meaning": "đi học"}, {"phrase": "have a happy/difficult childhood", "meaning": "có một tuổi thơ hạnh phúc/khó khăn"}, {"phrase": "be admired for sth/doing sth", "meaning": "được ngưỡng mộ vì điều gì/làm điều gì"}, {"phrase": "have a long/happy marriage", "meaning": "có một cuộc hôn nhân lâu dài/hạnh phúc"}, {"phrase": "be famous for sth", "meaning": "nổi tiếng vì điều gì"}, {"phrase": "give/put sb up for adoption", "meaning": "đưa ai đó cho người khác nuôi"}, {"phrase": "be adopted by sb", "meaning": "được ai đó nhận nuôi"}, {"phrase": "bond over sth", "meaning": "gắn bó với điều gì"}, {"phrase": "drop out (of)", "meaning": "bỏ học, bỏ cuộc"}, {"phrase": "be accessible to sb/sth", "meaning": "có thể tiếp cận được với ai/cái gì"}, {"phrase": "contribute to sth", "meaning": "đóng góp cho cái gì đó"}, {"phrase": "be diagnosed with sth", "meaning": "được chẩn đoán mắc bệnh gì đó"}, {"phrase": "pass away", "meaning": "qua đời"}, {"phrase": "carry out", "meaning": "tiến hành, thực hiện"}, {"phrase": "be based on sth", "meaning": "dựa trên điều gì"}, {"phrase": "set the record for sth", "meaning": "giữ kỉ lục về cái gì"}, {"phrase": "make films", "meaning": "làm phim, quay phim"}, {"phrase": "refuse to do sth", "meaning": "từ chối làm việc gì đó"}, {"phrase": "take part in\ntake care of", "meaning": "tham gia\nchăm sóc"}, {"phrase": "operate on sb/sth", "meaning": "phẫu thuật cho ai/cái gì"}, {"phrase": "respect for sb/sth", "meaning": "tôn trọng ai/cái gì"}, {"phrase": "succeed in sth\nbe successful in sth", "meaning": "thành công trong việc gì\nthành công trong việc gì"}, {"phrase": "give up\ngive up on sb/sth", "meaning": "từ bỏ\ntừ bỏ ai/cái gì"}], "wordfam": [{"noun": "surgery: ca phẫu thuật, sự mổ\nsurgeon: bác sĩ phẫu thuật\noperation: sự vận hành, ca phẫu thuật\noperator: người vận hành", "verb": "operate: vận hành, phẫu thuật", "adj": "surgical: (thuộc) phẫu thuật\noperational: thuộc hoạt động", "adv": "surgically: bằng phẫu thuật\noperationally: về mặt hoạt động"}, {"noun": "resistance: sự kháng cự\nresister: người kháng cự", "verb": "resist: kháng cự, chống lại", "adj": "resistant: có tính kháng cự\nirresistible: không thể cưỡng lại ≠ resistible", "adv": "irresistibly: một cách không thể cưỡng lại"}, {"noun": "hero: anh hùng\nheroine: nữ anh hùng\nheroism: chủ nghĩa anh hùng", "verb": "", "adj": "heroic: anh hùng, dũng cảm", "adv": "heroically: một cách anh dũng"}, {"noun": "biology: sinh học\nbiologist: nhà sinh vật học", "verb": "", "adj": "biological: thuộc về sinh học", "adv": "biologically: về mặt sinh học"}, {"noun": "animation: hoạt hình, sự sinh động\nanimator: người làm phim hoạt hình", "verb": "animate: làm cho sinh động, hoạt hình hóa", "adj": "animated: sôi nổi, (thuộc) hoạt hình ≠ inanimate: vô tri vô giác", "adv": "animatedly: một cách sôi nổi"}, {"noun": "vision: tầm nhìn, thị lực\nvisionary: người có tầm nhìn xa", "verb": "envision: mường tượng, hình dung", "adj": "visionary: có tầm nhìn\nvisible: có thể nhìn thấy ≠ invisible", "adv": "visibly: rõ ràng, có thể thấy được ≠ invisibly"}, {"noun": "magic: phép thuật\nmagician: ảo thuật gia", "verb": "", "adj": "magical: huyền diệu\nmagic: có phép thuật", "adv": "magically: một cách kỳ diệu"}, {"noun": "character: nhân vật, tính cách\ncharacteristic: đặc điểm", "verb": "characterize: mô tả đặc trưng", "adj": "characteristic: đặc trưng ≠ uncharacteristic", "adv": "characteristically: một cách đặc trưng ≠ uncharacteristically"}, {"noun": "poem: bài thơ\npoetry: thơ ca\npoet: nhà thơ\npoetess: nữ thi sĩ", "verb": "", "adj": "poetic: nên thơ, mộng mơ", "adv": "poetically: một cách nên thơ"}, {"noun": "inspiration: nguồn cảm hứng\ninspirer: người truyền cảm hứng", "verb": "inspire: truyền cảm hứng", "adj": "inspiring: gây cảm hứng ≠ uninspiring\ninspired: đầy cảm hứng", "adv": "inspiringly: một cách truyền cảm hứng"}, {"noun": "innovation: sự đổi mới\ninnovator: nhà cải cách, người đổi mới", "verb": "innovate: đổi mới, cách tân", "adj": "innovative: mang tính đổi mới", "adv": "innovatively: một cách đổi mới"}, {"noun": "presentation: bài thuyết trình\npresenter: người thuyết trình\npresence: sự hiện diện ≠ absence: sự vắng mặt", "verb": "present: trình bày, tặng quà", "adj": "present: hiện tại, có mặt ≠ absent: vắng mặt\npresentable: chỉnh tề", "adv": "presently: hiện tại, chẳng mấy chốc"}, {"noun": "determination: sự quyết tâm", "verb": "determine: quyết tâm, xác định", "adj": "determined: quyết tâm ≠ undetermined", "adv": "determinedly: một cách quyết tâm"}, {"noun": "ambition: tham vọng", "verb": "", "adj": "ambitious: đầy tham vọng ≠ unambitious", "adv": "ambitiously: một cách đầy tham vọng"}, {"noun": "guitar: đàn ghita\nguitarist: người chơi đàn ghita", "verb": "", "adj": "", "adv": ""}, {"noun": "surprise: sự ngạc nhiên", "verb": "surprise: làm ngạc nhiên", "adj": "surprising: gây ngạc nhiên ≠ unsurprising\nsurprised: bị ngạc nhiên", "adv": "surprisingly: một cách ngạc nhiên ≠ unsurprisingly"}, {"noun": "collaboration: sự cộng tác\ncollaborator: người cộng tác", "verb": "collaborate: cộng tác", "adj": "collaborative: có tính hợp tác", "adv": "collaboratively: một cách hợp tác"}, {"noun": "popularity: tính phổ biến", "verb": "popularize: làm cho phổ biến", "adj": "popular: phổ biến ≠ unpopular", "adv": "popularly: một cách phổ biến"}, {"noun": "devotion: sự cống hiến\ndevotee: người tận tâm", "verb": "devote: cống hiến", "adj": "devoted: tận tâm, tận tụy", "adv": "devotedly: một cách tận tâm"}, {"noun": "admiration: sự ngưỡng mộ\nadmirer: người ngưỡng mộ", "verb": "admire: ngưỡng mộ", "adj": "admirable: đáng ngưỡng mộ", "adv": "admirably: một cách đáng ngưỡng mộ"}, {"noun": "respect: sự tôn trọng", "verb": "respect: tôn trọng", "adj": "respectful: lễ phép, tôn trọng ≠ disrespectful\nrespectable: đáng kính", "adv": "respectfully: một cách lễ phép ≠ disrespectfully"}, {"noun": "success: sự thành công\nsuccessor: người kế vị", "verb": "succeed: thành công, kế nhiệm", "adj": "successful: thành công ≠ unsuccessful", "adv": "successfully: một cách thành công ≠ unsuccessfully"}, {"noun": "fame: danh tiếng", "verb": "", "adj": "famous: nổi tiếng ≠ infamous: tai tiếng", "adv": "famously: một cách nổi tiếng"}], "grammar": {"title": "Past Simple vs Past Continuous", "past_simple": {"name": "THÌ QUÁ KHỨ ĐƠN (Past Simple)", "usage": ["Diễn tả hành động đã xảy ra và đã chấm dứt trong quá khứ, không còn liên quan tới hiện tại.", "Diễn tả các hành động xảy ra nối tiếp nhau trong quá khứ.", "Diễn tả hồi ức, kỉ niệm."], "form": {"khang_dinh": "S + V-ed / V2 (cột 2 trong bảng động từ bất quy tắc)", "phu_dinh": "S + did not (didn't) + V (nguyên thể)", "nghi_van": "Did + S + V (nguyên thể) ?"}, "signal": ["ago", "last night/year/month/…", "yesterday", "in + mốc thời gian trong quá khứ (in 2000…)"], "example": "Mary read a few pages of her book and went to bed. (Mary đọc một vài trang sách rồi đi ngủ.)"}, "past_continuous": {"name": "THÌ QUÁ KHỨ TIẾP DIỄN (Past Continuous)", "usage": ["Diễn tả một hành động đang xảy ra tại một thời điểm xác định trong quá khứ.", "Diễn tả bối cảnh của một câu chuyện.", "Khi một hành động trong quá khứ xảy ra và bị 'cắt ngang' bởi hành động khác: dùng quá khứ tiếp diễn cho hành động đang xảy ra (dài hơn) và quá khứ đơn cho hành động xen vào (ngắn hơn). Cấu trúc: S1 + was/were + V-ing + when + S2 + V-ed.", "Khi hai hành động xảy ra song song, cùng lúc trong quá khứ: dùng quá khứ tiếp diễn cho cả hai. Cấu trúc: While + S1 + was/were V-ing, S2 + was/were V-ing."], "form": {"khang_dinh": "S + was/were + V-ing", "phu_dinh": "S + was/were + not + V-ing", "nghi_van": "Was/Were + S + V-ing ?"}, "signal": ["at + giờ cụ thể trong quá khứ (at 10 p.m. last night)", "while", "when (kết hợp với quá khứ đơn)"], "examples": ["I was reading a good book at 10 p.m. last night. (Lúc 10 giờ tối qua tôi đang đọc một quyển sách hay.)", "It was raining heavily outside. Mary read a few pages of her book and went to bed. (Bên ngoài trời đang mưa. Mary đọc một vài trang sách rồi đi ngủ.)", "I was having dinner with my family when the lights went out. (Tôi đang ăn tối cùng gia đình thì mất điện.)", "While my father was reading a book, my mother was cooking dinner. (Trong khi bố tôi đang đọc sách, mẹ tôi đang nấu bữa tối.)"]}}, "sections": [{"id": "pronunciation", "title": "Phát âm", "icon": "🔊", "instruction": "Chọn từ có phần gạch chân được phát âm khác với các từ còn lại.", "type": "underline", "items": [{"id": 1, "options": [{"label": "A", "html": "p<u>ea</u>ce"}, {"label": "B", "html": "thr<u>ea</u>t"}, {"label": "C", "html": "d<u>ea</u>th"}, {"label": "D", "html": "br<u>ea</u>d"}], "answer": "A", "note": "peace = /iː/, còn threat/death/bread đều là /e/."}, {"id": 2, "options": [{"label": "A", "html": "sur<u>g</u>eon"}, {"label": "B", "html": "<u>g</u>enius"}, {"label": "C", "html": "<u>g</u>eneral"}, {"label": "D", "html": "man<u>g</u>o"}], "answer": "D", "note": "surgeon/genius/general có 'g' đọc /dʒ/, riêng mango đọc /ɡ/."}, {"id": 3, "options": [{"label": "A", "html": "sol<u>d</u>ier"}, {"label": "B", "html": "a<u>d</u>opt"}, {"label": "C", "html": "secon<u>d</u>ary"}, {"label": "D", "html": "resi<u>d</u>ent"}], "answer": "A", "note": "soldier: 'di' đọc /dʒ/, còn lại 'd' đọc /d/ bình thường."}, {"id": 4, "options": [{"label": "A", "html": "<u>c</u>ancer"}, {"label": "B", "html": "<u>c</u>ulture"}, {"label": "C", "html": "<u>c</u>aptain"}, {"label": "D", "html": "<u>c</u>enter"}], "answer": "D", "note": "cancer/culture/captain: 'c' đọc /k/, center: 'c' đọc /s/."}, {"id": 5, "options": [{"label": "A", "html": "re<u>s</u>ign"}, {"label": "B", "html": "re<u>s</u>istance"}, {"label": "C", "html": "in<u>s</u>ect"}, {"label": "D", "html": "reu<u>s</u>able"}], "answer": "C", "note": "resign/resistance/reusable: 's' đọc /z/, insect: 's' đọc /s/."}]}, {"id": "stress", "title": "Trọng âm", "icon": "🎯", "instruction": "Chọn từ có trọng âm chính khác với các từ còn lại.", "type": "underline-plain", "items": [{"id": 1, "options": [{"label": "A", "html": "medicine"}, {"label": "B", "html": "volunteer"}, {"label": "C", "html": "military"}, {"label": "D", "html": "habitat"}], "answer": "B", "note": "volunteer trọng âm rơi vào âm tiết 3, ba từ còn lại trọng âm âm tiết 1."}, {"id": 2, "options": [{"label": "A", "html": "contain"}, {"label": "B", "html": "publish"}, {"label": "C", "html": "remain"}, {"label": "D", "html": "defeat"}], "answer": "B", "note": "publish trọng âm âm tiết 1, ba từ còn lại trọng âm âm tiết 2."}, {"id": 3, "options": [{"label": "A", "html": "unfortunate"}, {"label": "B", "html": "intelligent"}, {"label": "C", "html": "innovation"}, {"label": "D", "html": "development"}], "answer": "C", "note": "innovation trọng âm âm tiết 3, ba từ còn lại trọng âm âm tiết 2."}, {"id": 4, "options": [{"label": "A", "html": "contribute"}, {"label": "B", "html": "blockbuster"}, {"label": "C", "html": "animate"}, {"label": "D", "html": "previous"}], "answer": "A", "note": "contribute trọng âm âm tiết 2, ba từ còn lại trọng âm âm tiết 1."}, {"id": 5, "options": [{"label": "A", "html": "province"}, {"label": "B", "html": "campaign"}, {"label": "C", "html": "success"}, {"label": "D", "html": "attack"}], "answer": "A", "note": "province trọng âm âm tiết 1, ba từ còn lại trọng âm âm tiết 2."}]}, {"id": "wordbank", "title": "Điền từ vựng", "icon": "🧩", "instruction": "Hoàn thành câu bằng từ thích hợp trong khung.", "type": "wordbank", "data": {"bank": ["battle", "account", "biography", "cancer", "childhood", "enemy", "genius", "military"], "questions": [{"id": 1, "text": "The ______ of Marie Curie explores her groundbreaking work in radioactivity and her enduring impact on science and medicine.", "answer": "biography"}, {"id": 2, "text": "Throughout his ______, he displayed remarkable abilities in math and physics.", "answer": "childhood"}, {"id": 3, "text": "Her fight against breast ______ was inspirational; she used her experience to raise awareness and fund research for the disease.", "answer": "cancer"}, {"id": 4, "text": "The documentary provides a detailed ______ of the revolutionary war, highlighting both the major victories and devastating losses.", "answer": "account"}, {"id": 5, "text": "After spending twenty years in the ______, he had many stories of camaraderie and heroism to share.", "answer": "military"}, {"id": 6, "text": "The old man often told stories of his ______ against injustices in his youth, which inspired many in his community.", "answer": "battle"}, {"id": 7, "text": "Despite their differences, he never considered his competitor an ______.", "answer": "enemy"}, {"id": 8, "text": "Albert Einstein, a true ______, revolutionized physics with his theory of relativity, which has shaped our understanding of time and space.", "answer": "genius"}]}}, {"id": "synonym", "title": "Từ đồng nghĩa", "icon": "🔁", "instruction": "Chọn từ/cụm từ gần nghĩa nhất với từ được gạch chân.", "type": "mcq", "items": [{"id": 1, "text": "Many historians <u>admire</u> Marie Curie not only for her scientific discoveries but also for breaking gender barriers in science.", "options": [{"label": "A", "text": "look up to"}, {"label": "B", "text": "respect deeply"}, {"label": "C", "text": "acknowledge"}, {"label": "D", "text": "recognize"}], "answer": "A", "note": ""}, {"id": 5, "text": "Her ten years of <u>experience</u> in international diplomacy made her the perfect candidate for the ambassador position.", "options": [{"label": "A", "text": "expertise"}, {"label": "B", "text": "background"}, {"label": "C", "text": "knowledge"}, {"label": "D", "text": "practice"}], "answer": "B", "note": ""}, {"id": 6, "text": "As a doctor, it is his <u>duty</u> to maintain patient confidentiality, even in challenging situations.", "options": [{"label": "A", "text": "obligation"}, {"label": "B", "text": "responsibility"}, {"label": "C", "text": "commitment"}, {"label": "D", "text": "requirement"}], "answer": "A", "note": ""}, {"id": 8, "text": "The sudden <u>death</u> of the company's founder led to significant changes in its management structure.", "options": [{"label": "A", "text": "departure"}, {"label": "B", "text": "demise"}, {"label": "C", "text": "passing"}, {"label": "D", "text": "loss"}], "answer": "C", "note": ""}, {"id": 9, "text": "His <u>childhood</u> in rural Vietnam shaped his understanding of traditional farming methods and community values.", "options": [{"label": "A", "text": "youth"}, {"label": "B", "text": "formative years"}, {"label": "C", "text": "early life"}, {"label": "D", "text": "upbringing"}], "answer": "C", "note": ""}, {"id": 10, "text": "The <u>impressive</u> speed at which young people adapt to new technology continues to surprise researchers.", "options": [{"label": "A", "text": "remarkable"}, {"label": "B", "text": "extraordinary"}, {"label": "C", "text": "striking"}, {"label": "D", "text": "notable"}], "answer": "A", "note": ""}, {"id": 16, "text": "Scientists have discovered a <u>rare</u> species of butterfly that only appears once every decade.", "options": [{"label": "A", "text": "uncommon"}, {"label": "B", "text": "scarce"}, {"label": "C", "text": "exceptional"}, {"label": "D", "text": "unique"}], "answer": "A", "note": ""}, {"id": 20, "text": "Her <u>determination</u> to succeed despite physical disabilities inspired many young athletes.", "options": [{"label": "A", "text": "resolve"}, {"label": "B", "text": "perseverance"}, {"label": "C", "text": "tenacity"}, {"label": "D", "text": "willpower"}], "answer": "A", "note": ""}]}, {"id": "antonym", "title": "Từ trái nghĩa", "icon": "↔️", "instruction": "Chọn từ/cụm từ trái nghĩa với từ được gạch chân.", "type": "mcq", "items": [{"id": 23, "text": "Many <u>volunteers</u> help maintain community gardens in urban areas.", "options": [{"label": "A", "text": "professional"}, {"label": "B", "text": "paid worker"}, {"label": "C", "text": "employee"}, {"label": "D", "text": "specialist"}], "answer": "B", "note": ""}, {"id": 24, "text": "The <u>surgeon</u> carefully explained the procedure to the nervous patient.", "options": [{"label": "A", "text": "patient"}, {"label": "B", "text": "amateur"}, {"label": "C", "text": "assistant"}, {"label": "D", "text": "observer"}], "answer": "B", "note": ""}, {"id": 27, "text": "Soldiers were ordered to advance toward the <u>enemy</u> position.", "options": [{"label": "A", "text": "ally"}, {"label": "B", "text": "friend"}, {"label": "C", "text": "partner"}, {"label": "D", "text": "supporter"}], "answer": "A", "note": ""}, {"id": 28, "text": "The firefighter was honored as a <u>hero</u> for saving the family from the blaze.", "options": [{"label": "A", "text": "villain"}, {"label": "B", "text": "coward"}, {"label": "C", "text": "traitor"}, {"label": "D", "text": "deserter"}], "answer": "B", "note": ""}, {"id": 30, "text": "Over 500 delegates <u>attended</u> the international education summit.", "options": [{"label": "A", "text": "skip"}, {"label": "B", "text": "avoid"}, {"label": "C", "text": "miss"}, {"label": "D", "text": "ignore"}], "answer": "C", "note": ""}, {"id": 33, "text": "They decided to <u>adopt</u> a rescue dog from the animal shelter.", "options": [{"label": "A", "text": "abandon"}, {"label": "B", "text": "reject"}, {"label": "C", "text": "return"}, {"label": "D", "text": "disown"}], "answer": "A", "note": ""}, {"id": 35, "text": "The company's <u>cutting-edge</u> AI technology revolutionized the industry.", "options": [{"label": "A", "text": "outdated"}, {"label": "B", "text": "obsolete"}, {"label": "C", "text": "ancient"}, {"label": "D", "text": "primitive"}], "answer": "A", "note": ""}, {"id": 43, "text": "The team's unexpected <u>defeat</u> shocked their loyal fans.", "options": [{"label": "A", "text": "victory"}, {"label": "B", "text": "triumph"}, {"label": "C", "text": "success"}, {"label": "D", "text": "achievement"}], "answer": "A", "note": ""}]}, {"id": "wordform", "title": "Dạng từ (Word form)", "icon": "🔤", "instruction": "Chia đúng dạng từ trong ngoặc để hoàn thành câu.", "type": "fillword", "items": [{"id": 1, "text": "Despite his immense talent, the young artist remains completely unbothered by his lack of ______.", "hint": "POPULAR", "answer": "popularity"}, {"id": 2, "text": "The new school policy faced strong ______ from both students and parents.", "hint": "RESIST", "answer": "resistance"}, {"id": 3, "text": "Walt Disney was a true ______ who changed the global entertainment industry forever.", "hint": "VISION", "answer": "visionary"}, {"id": 5, "text": "The project team ______ collaborated to launch the new application ahead of schedule.", "hint": "SUCCESS", "answer": "successfully"}, {"id": 7, "text": "Modern ______ has allowed filmmakers to create incredibly realistic fantasy worlds.", "hint": "ANIMATE", "answer": "animation"}, {"id": 8, "text": "It is highly ______ to use your phone while the teacher is giving a presentation.", "hint": "RESPECT", "answer": "disrespectful"}, {"id": 11, "text": "Thomas Edison is recognized worldwide as one of the most prolific ______ in human history.", "hint": "INNOVATE", "answer": "innovators"}, {"id": 15, "text": "The highly skilled ______ successfully performed a heart transplant that lasted over ten hours.", "hint": "SURGERY", "answer": "surgeon"}]}, {"id": "vocabcontext", "title": "Từ vựng theo ngữ cảnh", "icon": "📖", "instruction": "Chọn đáp án đúng nhất để hoàn thành câu.", "type": "mcq", "items": [{"id": 1, "text": "He taught others how to ______ fear and stay strong during the battle.", "options": [{"label": "A", "text": "attack"}, {"label": "B", "text": "surrender"}, {"label": "C", "text": "defend"}, {"label": "D", "text": "resist"}], "answer": "D", "note": ""}, {"id": 2, "text": "The soldiers fought bravely to defend their homeland from the ______.", "options": [{"label": "A", "text": "ally"}, {"label": "B", "text": "enemy"}, {"label": "C", "text": "hero"}, {"label": "D", "text": "neighbor"}], "answer": "B", "note": ""}, {"id": 7, "text": "The fighters hid in the ______ to avoid detection by the enemy.", "options": [{"label": "A", "text": "village"}, {"label": "B", "text": "jungle"}, {"label": "C", "text": "house"}, {"label": "D", "text": "hotel"}], "answer": "B", "note": ""}, {"id": 9, "text": "Nurses worked tirelessly in the ______, providing care with limited resources.", "options": [{"label": "A", "text": "jungle"}, {"label": "B", "text": "base camp"}, {"label": "C", "text": "field hospital"}, {"label": "D", "text": "operation room"}], "answer": "C", "note": ""}, {"id": 12, "text": "Her selfless actions made her a ______ who was admired by all.", "options": [{"label": "A", "text": "nurse"}, {"label": "B", "text": "leader"}, {"label": "C", "text": "soldier"}, {"label": "D", "text": "national hero"}], "answer": "D", "note": ""}, {"id": 16, "text": "______ medical tools were scarce, but innovative doctors made the best use of what they had.", "options": [{"label": "A", "text": "Old-fashioned"}, {"label": "B", "text": "Cutting-edge"}, {"label": "C", "text": "Collaboration"}, {"label": "D", "text": "Presentation"}], "answer": "A", "note": ""}, {"id": 26, "text": "A theme ______ dedicated to war heroes was built to teach children about their country's history.", "options": [{"label": "A", "text": "museum"}, {"label": "B", "text": "exhibition"}, {"label": "C", "text": "park"}, {"label": "D", "text": "monument"}], "answer": "C", "note": ""}, {"id": 54, "text": "The surgeon was known for her ability to operate ______ even the most complex injuries.", "options": [{"label": "A", "text": "on"}, {"label": "B", "text": "in"}, {"label": "C", "text": "at"}, {"label": "D", "text": "with"}], "answer": "A", "note": ""}]}, {"id": "tenseblank", "title": "Chia thì (Quá khứ đơn / tiếp diễn)", "icon": "⏳", "instruction": "Chia động từ trong ngoặc ở thì quá khứ đơn hoặc quá khứ tiếp diễn.", "type": "fillverb", "items": [{"id": 1, "text": "He ______ (perform) surgery when the enemy ______ (attack) the hospital.", "answers": ["was performing", "attacked"], "hint": "perform / attack"}, {"id": 3, "text": "The soldiers ______ (resist) the enemy's advances all day long.", "answers": ["were resisting"], "hint": "resist"}, {"id": 4, "text": "I ______ (visit) the historical museum two days ago and learned about the resistance war against the French.", "answers": ["visited"], "hint": "visit"}, {"id": 9, "text": "At 10 AM yesterday, Dr. Võ Tá Chung ______ (perform) surgery on a soldier in the field hospital.", "answers": ["was performing"], "hint": "perform"}, {"id": 10, "text": "The soldiers ______ (fight) bravely in the jungle a month ago.", "answers": ["fought"], "hint": "fight"}, {"id": 13, "text": "It ______ (rain) heavily outside. The soldiers were preparing for the next mission, while Dr. Võ Tá Chung was treating the wounded inside the field hospital.", "answers": ["was raining"], "hint": "rain — bối cảnh câu chuyện"}, {"id": 15, "text": "The resistance movement ______ (succeed) in freeing the country last year.", "answers": ["succeeded"], "hint": "succeed"}, {"id": 21, "text": "At that moment, the soldiers ______ (prepare) to launch a counterattack against the enemy.", "answers": ["were preparing"], "hint": "prepare"}]}, {"id": "tensemcq", "title": "Trắc nghiệm thì", "icon": "✅", "instruction": "Chọn đáp án đúng để hoàn thành câu.", "type": "mcq", "items": [{"id": 1, "text": "Sarah ______ TV ______ her mother came home.", "options": [{"label": "A", "text": "watched / while"}, {"label": "B", "text": "was watching / when"}, {"label": "C", "text": "was watching / while"}, {"label": "D", "text": "watched / when"}], "answer": "B", "note": ""}, {"id": 2, "text": "Tom ______ in the garden ______ it started to rain.", "options": [{"label": "A", "text": "worked / while"}, {"label": "B", "text": "was working / while"}, {"label": "C", "text": "was working / when"}, {"label": "D", "text": "worked / when"}], "answer": "C", "note": ""}, {"id": 3, "text": "______ we ______ dinner, someone knocked on the door.", "options": [{"label": "A", "text": "When / had"}, {"label": "B", "text": "While / were having"}, {"label": "C", "text": "While / had"}, {"label": "D", "text": "When / were having"}], "answer": "B", "note": ""}, {"id": 4, "text": "The accident happened ______ he ______ to work.", "options": [{"label": "A", "text": "while / was driving"}, {"label": "B", "text": "when / drove"}, {"label": "C", "text": "while / drove"}, {"label": "D", "text": "when / was driving"}], "answer": "A", "note": ""}, {"id": 6, "text": "The phone rang ______ I ______ a shower.", "options": [{"label": "A", "text": "was taking / while"}, {"label": "B", "text": "took / when"}, {"label": "C", "text": "when / was taking"}, {"label": "D", "text": "took / while"}], "answer": "C", "note": ""}, {"id": 9, "text": "______ we ______ at the beach, we saw a dolphin.", "options": [{"label": "A", "text": "While / were walking"}, {"label": "B", "text": "When / walked"}, {"label": "C", "text": "When / were walking"}, {"label": "D", "text": "While / walked"}], "answer": "A", "note": ""}, {"id": 16, "text": "The earthquake ______ ______ everyone was sleeping.", "options": [{"label": "A", "text": "happened / while"}, {"label": "B", "text": "was happening / when"}, {"label": "C", "text": "was happening / while"}, {"label": "D", "text": "happened / when"}], "answer": "A", "note": ""}, {"id": 21, "text": "______ she ______ the dishes, she broke a glass.", "options": [{"label": "A", "text": "When / washed"}, {"label": "B", "text": "While / was washing"}, {"label": "C", "text": "When / was washing"}, {"label": "D", "text": "While / washed"}], "answer": "B", "note": ""}]}, {"id": "rearrange", "title": "Sắp xếp hội thoại", "icon": "🔀", "instruction": "Sắp xếp các câu/đoạn hội thoại theo đúng trình tự hợp lý.", "type": "rearrange", "items": [{"id": 1, "lines": [["a. Jack", "Her perseverance and passion for discovery truly inspire me."], ["b. Nick", "Yes! Her groundbreaking work in science, despite facing so many challenges, is incredible."], ["c. Jack", "Have you ever heard about the life story of Marie Curie?"]], "options": [{"label": "A", "text": "a – c – b"}, {"label": "B", "text": "b – a – c"}, {"label": "C", "text": "c – b – a"}, {"label": "D", "text": "c – a – b"}], "answer": "D"}, {"id": 2, "lines": [["a. Michael", "Despite facing discrimination and personal struggles, she used her voice to speak out for others."], ["b. Emma", "That's right, her words continue to inspire generations, reminding us of the power of resilience and courage."], ["c. Emma", "Maya Angelou's life is truly inspiring, especially her journey from hardship to greatness."]], "options": [{"label": "A", "text": "a – c – b"}, {"label": "B", "text": "b – a – c"}, {"label": "C", "text": "c – b – a"}, {"label": "D", "text": "c – a – b"}], "answer": "D"}, {"id": 3, "lines": [["a. Bob", "That's true, he wasn't just a founder, he was a visionary."], ["b. Alice", "I really admire the story of Steve Jobs, he changed the entire tech industry."], ["c. Alice", "His persistence in developing Apple is truly impressive."], ["d. Bob", "Jobs taught us that failure is part of success, the key is to never give up."]], "options": [{"label": "A", "text": "b – c – a – d"}, {"label": "B", "text": "b – a – c – d"}, {"label": "C", "text": "a – c – d – b"}, {"label": "D", "text": "c – a – b – d"}], "answer": "A"}, {"id": 4, "lines": [["a. Sarah", "That's right, and she won it twice. Her dedication to science despite all the challenges is amazing."], ["b. Sarah", "Have you heard about Marie Curie's life story?"], ["c. David", "Absolutely. She broke so many barriers and left an unforgettable legacy."], ["d. David", "Yes, I have. She was the first woman to win a Nobel Prize, right?"]], "options": [{"label": "A", "text": "b – c – a – d"}, {"label": "B", "text": "b – d – a – c"}, {"label": "C", "text": "a – c – b – d"}, {"label": "D", "text": "c – a – b – d"}], "answer": "B"}, {"id": 7, "lines": [["a. Minh", "What was special about his leadership?"], ["b. Mai", "He was always close to the people, listening to and understanding their desires."], ["c. Minh", "President Ho Chi Minh made great contributions to the Vietnamese revolution, do you agree?"], ["d. Minh", "His deep connection with the people was the key factor that led to the success of the revolution."], ["e. Mai", "Absolutely, he was the founder of the Communist Party of Vietnam and led the resistance against the French."]], "options": [{"label": "A", "text": "c – e – a – b – d"}, {"label": "B", "text": "d – b – e – a – c"}, {"label": "C", "text": "d – c – e – b – a"}, {"label": "D", "text": "c – e – a – b – d"}], "answer": "A"}]}, {"id": "cloze", "title": "Điền từ vào đoạn văn — Elon Musk", "icon": "📝", "instruction": "Chọn đáp án đúng nhất cho mỗi chỗ trống trong đoạn văn.", "type": "cloze", "data": {"title": "Elon Musk", "paragraphs": ["Elon Musk (1) ______ and space exploration. He (2) ______. From a young age, Musk demonstrated a strong passion for science and technology. He started programming computers at the age of 10 and (3) ______, which he sold for $500.", "Elon Musk is the founder and CEO of SpaceX, a company (4) ______, marking a new era in the space industry. SpaceX has completely changed the way we approach space travel and brought hope for the future of humans living on other planets. In addition, Musk is the founder of Tesla, a company that leads the electric vehicle industry. Under his leadership, (5) ______, significantly contributing to the growth of the renewable energy sector.", "Musk is also known for his far-reaching vision with ambitious projects such as Neuralink (connecting the human brain to computers) and The Boring Company (developing underground transportation systems). These ventures not only offer opportunities for innovation (6) ______ that have a profound impact on society.", "Elon Musk, (7) ______, has helped transform both the automotive and space industries, proving the combination of creative thinking and the willingness to challenge boundaries. By developing Tesla and SpaceX, (8) ______."], "questions": [{"id": 1, "text": "", "options": [{"label": "A", "text": "is one of the most famous entrepreneurs and innovators in the fields of technology"}, {"label": "B", "text": "was being one of the most emerging explorers in the field of technological innovation"}, {"label": "C", "text": "has been known as one of the prominent figures investing in technology development"}, {"label": "D", "text": "was an influential figure in the field of technological innovation"}], "answer": "A", "note": ""}, {"id": 2, "text": "", "options": [{"label": "A", "text": "grow up in Pretoria, South Africa, in the 1970s"}, {"label": "B", "text": "was born in 1971 in Pretoria, South Africa"}, {"label": "C", "text": "was in 1971 in Pretoria, South Africa"}, {"label": "D", "text": "born in Pretoria, South Africa, in 1971"}], "answer": "B", "note": ""}, {"id": 3, "text": "", "options": [{"label": "A", "text": "bought a basic software application"}, {"label": "B", "text": "became interested in a small website"}, {"label": "C", "text": "designed a simple video game"}, {"label": "D", "text": "developed a computer program for himself"}], "answer": "C", "note": ""}, {"id": 4, "text": "", "options": [{"label": "A", "text": "revolutionizing space exploration by developing reusable rockets"}, {"label": "B", "text": "which focused on building sustainable spacecraft, changing the way we travel into space"}, {"label": "C", "text": "that has revolutionized space exploration by developing reusable rockets"}, {"label": "D", "text": "in which was revolutionizing the development of sustainable rockets for space exploration"}], "answer": "C", "note": ""}, {"id": 5, "text": "", "options": [{"label": "A", "text": "Tesla has achieved a market capitalization that leads the traditional automobile industry."}, {"label": "B", "text": "The market value of Tesla electric vehicles has helped the transition to non-renewable energy."}, {"label": "C", "text": "Tesla's success has revolutionized the traditional automobile market with average capitalization."}, {"label": "D", "text": "Tesla has become the most valuable automaker in terms of market capitalization"}], "answer": "D", "note": ""}, {"id": 6, "text": "", "options": [{"label": "A", "text": "although creates new business models"}, {"label": "B", "text": "but also create technological revolutions"}, {"label": "C", "text": "then also promote social progress in technology"}, {"label": "D", "text": "but also posing challenges to the technology industry"}], "answer": "B", "note": ""}, {"id": 7, "text": "", "options": [{"label": "A", "text": "which has started many successful companies"}, {"label": "B", "text": "who has founded several successful companies"}, {"label": "C", "text": "whom many successful companies are run by him"}, {"label": "D", "text": "who was operating many of the most successful companies"}], "answer": "B", "note": ""}, {"id": 8, "text": "", "options": [{"label": "A", "text": "Musk's work with Tesla and SpaceX shows that technology can improve the world for the worse."}, {"label": "B", "text": "Musk has shown that technology can help humanity change the world for the better."}, {"label": "C", "text": "Through Tesla and SpaceX, Musk has shown how technology can negatively impact humanity."}, {"label": "D", "text": "Musk's development of Tesla and SpaceX shows that technology can limit global progress for the benefit of humanity."}], "answer": "B", "note": ""}]}}, {"id": "reading1", "title": "Đọc hiểu — Steve Jobs", "icon": "📰", "instruction": "Đọc đoạn văn và trả lời các câu hỏi.", "type": "reading", "data": {"title": "Steve Jobs' Life and Achievements", "paragraphs": ["Steven Paul Jobs was born on 24 February, 1955 in San Francisco, USA. His biological parents were not married and gave him up for adoption. He was adopted by Clara and Paul Jobs. In 1971, Jobs met Steve Wozniak, who was five years older than him, but they bonded over their love of electronics. After high school, Jobs attended Reed College in Oregon, but found the classes boring and dropped out after six months.", "When Jobs was 21, he and Wozniak started Apple Computers in Jobs' family garage with money they got by selling Jobs' van and Wozniak's scientific calculator. They turned it into a workspace where they built their first computers. By making computers smaller, cheaper, and accessible to everyday users, their company became a huge success and sales quickly increased.", "Although Jobs left Apple in 1985, he returned to his post in 1997 when the company needed new ideas. He helped invent new products such as the iMac, the iBook for students, the iPod music player, and iTunes music software. In 2007, he introduced the touch-screen iPhone which changed the way phones were used. Apple products were not only designed to be cutting-edge technology, but also to be stylish and easy to use.", "In addition, Jobs contributed to computer animation. In 1986, he bought a small company, which later became Pixar Animation Studios. It produced the first full-length computer-animated film Toy Story, followed by other blockbusters.", "In 2003, Jobs was diagnosed with a rare form of pancreatic cancer. He fought the disease for several years, and stopped working in August, 2011. Two months later, he passed away. He had four children, three with his wife of 20 years and one from a previous relationship. On an Apple web page, a statement reads, “Apple has lost a visionary and creative genius”, and the world has lost an amazing human being."], "questions": [{"id": 1, "text": "The word <u>bonded</u> in paragraph 1 could best be replaced by ______.", "options": [{"label": "A", "text": "noticed"}, {"label": "B", "text": "drawn"}, {"label": "C", "text": "inspired"}, {"label": "D", "text": "connected"}], "answer": "D", "note": ""}, {"id": 2, "text": "The word <u>it</u> in paragraph 2 refers to ______.", "options": [{"label": "A", "text": "garage"}, {"label": "B", "text": "company"}, {"label": "C", "text": "success"}, {"label": "D", "text": "electronics"}], "answer": "A", "note": ""}, {"id": 3, "text": "According to the passage, which of the following is NOT true about Apple in its early years?", "options": [{"label": "A", "text": "Jobs and Wozniak started the company in Jobs' family garage."}, {"label": "B", "text": "Apple's very first products were praised for being easy to use and user-friendly."}, {"label": "C", "text": "Jobs and Wozniak had to sell personal assets to fund the company."}, {"label": "D", "text": "Jobs and Wozniak made computers that were smaller, cheaper, and more accessible."}], "answer": "B", "note": ""}, {"id": 4, "text": "Which of the following best describes Jobs' goal when creating Apple products?", "options": [{"label": "A", "text": "Apple only focused on advanced technology without considering aesthetics."}, {"label": "B", "text": "Apple made products exclusively for tech experts."}, {"label": "C", "text": "Apple created user-friendly products with cutting-edge technology and stylish design."}, {"label": "D", "text": "Jobs only focused on creating products for children."}], "answer": "C", "note": ""}, {"id": 5, "text": "Which of the following best summarizes paragraph 3?", "options": [{"label": "A", "text": "Steve Jobs helped Apple maintain its leadership position in the tech industry through new innovations."}, {"label": "B", "text": "Jobs helped Apple develop standout products, changing the way the world used technology."}, {"label": "C", "text": "Apple became very successful due to Jobs' creative work in computers and phones."}, {"label": "D", "text": "Jobs consistently innovated and created, making Apple a highly successful company with new product lines."}], "answer": "D", "note": ""}, {"id": 6, "text": "The word <u>diagnosed</u> in paragraph 5 means ______.", "options": [{"label": "A", "text": "detected"}, {"label": "B", "text": "treated"}, {"label": "C", "text": "searched"}, {"label": "D", "text": "monitored"}], "answer": "A", "note": ""}, {"id": 7, "text": "According to the passage, what was one reason Jobs stopped working in August 2011?", "options": [{"label": "A", "text": "He had completed all his work."}, {"label": "B", "text": "Jobs needed a break due to poor health."}, {"label": "C", "text": "Jobs had been battling pancreatic cancer for several years."}, {"label": "D", "text": "He retired after the company reached great success."}], "answer": "C", "note": ""}, {"id": 8, "text": "Which of the following is TRUE according to the passage?", "options": [{"label": "A", "text": "Jobs passed away shortly after leaving Apple."}, {"label": "B", "text": "Steve Jobs had three children with his former wife."}, {"label": "C", "text": "Jobs never returned to Apple after leaving in 1985."}, {"label": "D", "text": "Jobs helped Pixar produce the first full-length animated film, Toy Story."}], "answer": "D", "note": ""}, {"id": 9, "text": "Which of the following best paraphrases the sentence <u>“Apple has lost a visionary and creative genius”</u>?", "options": [{"label": "A", "text": "Apple has lost a creative genius."}, {"label": "B", "text": "A great genius has been fired by Apple."}, {"label": "C", "text": "Apple faced difficulties after Jobs passed away."}, {"label": "D", "text": "Apple is facing the loss of a great genius."}], "answer": "D", "note": ""}, {"id": 10, "text": "Which of the following best summarizes the passage?", "options": [{"label": "A", "text": "Steve Jobs was a visionary who created life-changing technology products."}, {"label": "B", "text": "Steve Jobs' career reflects his ability to innovate and revolutionize the tech industry, leading to Apple's success."}, {"label": "C", "text": "Steve Jobs was a creative genius, but his poor health and death resulted in Apple losing a great talent."}, {"label": "D", "text": "Apple created smart tech products thanks to Jobs' innovation, making the company highly successful."}], "answer": "B", "note": ""}]}}, {"id": "reading2", "title": "Đọc hiểu — James Watt", "icon": "⚙️", "instruction": "Đọc đoạn văn và trả lời các câu hỏi.", "type": "reading", "data": {"title": "James Watt and the Steam Engine", "paragraphs": ["James Watt, a Scottish inventor, played a crucial role in the Industrial Revolution. Born in 1736, he made significant contributions to the development of the steam engine, which transformed industries and transportation.", "Watt's interest in mechanics started at an early age. Despite facing challenges, including poor health and limited resources, he remained determined and curious. In 1763, while repairing a model of a steam engine, Watt had a breakthrough. He realised that by adding a separate condenser, steam engines could be more efficient. This breakthrough laid the foundation for his future work.", "With support from businessman Matthew Boulton, Watt refined his ideas and gained the official legal right to manufacture his improved steam engine in 1769. The Watt steam engine revolutionised industries such as mining, textile manufacturing, and transportation. It powered factories, mills, and ships, driving progress during the Industrial Revolution.", "[I] He continued to refine and enhance his steam engine, making it safer, more reliable, and more economical. [II] The increased efficiency and power of steam engines led to the mechanisation of production processes, resulting in higher productivity and lower costs. [III] This, in turn, helped cities develop as people migrated from rural areas to cities in search of employment opportunities in factories powered by steam. [IV] Additionally, steam-powered trains and ships made it much more convenient to transport goods and people.", "Beyond these technical achievements, Watt's legacy lives on as a symbol of innovation and ingenuity. The unit of power, the watt, was named in his honour, recognising his pioneering contributions to science and engineering. Despite facing obstacles, he turned challenges into opportunities, leaving a lasting impact on history and inspiring future generations."], "questions": [{"id": 1, "text": "Where in this passage does the following sentence best fit? <br><em>“However, Watt didn't stop there.”</em>", "options": [{"label": "A", "text": "[I]"}, {"label": "B", "text": "[II]"}, {"label": "C", "text": "[III]"}, {"label": "D", "text": "[IV]"}], "answer": "A", "note": ""}, {"id": 2, "text": "The word <u>breakthrough</u> in paragraph 2 is closest in meaning to ______.", "options": [{"label": "A", "text": "discovery"}, {"label": "B", "text": "motivation"}, {"label": "C", "text": "consequence"}, {"label": "D", "text": "enhancement"}], "answer": "A", "note": ""}, {"id": 3, "text": "The word <u>he</u> in paragraph 2 refers to ______.", "options": [{"label": "A", "text": "James Watt"}, {"label": "B", "text": "Matthew Boulton"}, {"label": "C", "text": "businessman"}, {"label": "D", "text": "Matthew Boulton, Watt"}], "answer": "A", "note": ""}, {"id": 4, "text": "The phrase <u>laid the foundation</u> in paragraph 2 is OPPOSITE in meaning to ______.", "options": [{"label": "A", "text": "created the basis"}, {"label": "B", "text": "set the stage"}, {"label": "C", "text": "paved the way"}, {"label": "D", "text": "ignored the foundation"}], "answer": "D", "note": ""}, {"id": 5, "text": "According to the passage, which is NOT true about James Watt?", "options": [{"label": "A", "text": "He found mechanics interesting when he was young."}, {"label": "B", "text": "There is a unit of power named after him to honour his contributions."}, {"label": "C", "text": "His impact spans across history, the present, and the future."}, {"label": "D", "text": "He had many favourable conditions to nurture his interest in machinery."}], "answer": "D", "note": ""}, {"id": 6, "text": "Which of the following best summarizes paragraph 3?", "options": [{"label": "A", "text": "James Watt's steam engine made significant contributions to industrial efficiency and transportation."}, {"label": "B", "text": "James Watt's invention primarily benefited the textile industry."}, {"label": "C", "text": "Watt's steam engine was only used for transportation and not in factories."}, {"label": "D", "text": "The steam engine invention was mostly used in mining industries."}], "answer": "A", "note": ""}, {"id": 7, "text": "Which of the following is TRUE according to the passage?", "options": [{"label": "A", "text": "James Watt invented the electric motor and had little impact on industrial machinery."}, {"label": "B", "text": "Watt's steam engine was only used in the textile manufacturing industry."}, {"label": "C", "text": "Watt continued to improve his steam engine, making it safer, more reliable, and more economical."}, {"label": "D", "text": "Watt's contributions were mainly in the field of medical technology."}], "answer": "C", "note": ""}, {"id": 8, "text": "Which of the following best paraphrases the underlined part in paragraph 5?", "options": [{"label": "A", "text": "Watt's ideas were forgotten after his death."}, {"label": "B", "text": "Watt's achievements are still recognized and inspire future generations."}, {"label": "C", "text": "Watt's contributions were mainly focused on improving transportation methods."}, {"label": "D", "text": "Watt's impact is limited to his inventions and did not influence later innovations."}], "answer": "B", "note": ""}, {"id": 9, "text": "Which of the following can be inferred from the passage?", "options": [{"label": "A", "text": "James Watt's inventions significantly improved the productivity of factories and cities."}, {"label": "B", "text": "The steam engine invention led to the decline of urbanization."}, {"label": "C", "text": "Watt's steam engine was only effective in rural areas."}, {"label": "D", "text": "Watt's impact on transportation was limited to ships."}], "answer": "A", "note": ""}, {"id": 10, "text": "Which of the following best summarizes the passage?", "options": [{"label": "A", "text": "Born in Scotland, James Watt revolutionized the Industrial Revolution by improving the steam engine, which significantly impacted industries, transportation, and urban development."}, {"label": "B", "text": "James Watt focused solely on the invention of the electric motor and had little impact on industrial machinery."}, {"label": "C", "text": "James Watt's primary contribution was in medical technology, specifically developing devices to aid in treating diseases."}, {"label": "D", "text": "James Watt's inventions were limited to transportation and had no significant influence on industrial production."}], "answer": "A", "note": ""}]}}]}
+</script>
+<script>
+const DATA = JSON.parse(document.getElementById('unit-data').textContent);
+
+/* ---------------- Tabs ---------------- */
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('view-'+btn.dataset.view).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+/* ---------------- Masthead stats ---------------- */
+(function(){
+  let totalQ = 0;
+  DATA.sections.forEach(s=>{
+    if(s.items) totalQ += s.items.length;
+    else if(s.data && s.data.questions) totalQ += s.data.questions.length;
+  });
+  const stats = [
+    {n: DATA.vocab.length, l:'từ vựng'},
+    {n: DATA.colloc.length, l:'cấu trúc / collocations'},
+    {n: DATA.sections.length, l:'dạng bài luyện tập'},
+    {n: totalQ, l:'câu hỏi trong bản demo'},
+  ];
+  document.getElementById('statRow').innerHTML = stats.map(s=>
+    `<div class="stat"><b>${s.n}</b><span>${s.l}</span></div>`).join('');
+})();
+
+/* ---------------- VOCAB TAB ---------------- */
+function renderVocab(){
+  const flash = document.getElementById('vocabFlash');
+  flash.innerHTML = DATA.vocab.map((v,i)=>`
+    <div class="vcard" onclick="this.classList.toggle('flipped')">
+      <div class="front">
+        <div class="word">${v.word}<span class="type-badge">${v.type||''}</span></div>
+        <div class="ipa">${v.ipa||''}</div>
+        <div class="hint">bấm để xem nghĩa</div>
+      </div>
+      <div class="back">
+        <div class="meaning">${v.meaning}</div>
+        <div class="hint">bấm để quay lại</div>
+      </div>
+    </div>`).join('');
+
+  const list = document.getElementById('vocabListWrap');
+  list.innerHTML = `<div class="vocab-row head"><div>Từ vựng</div><div>Phiên âm</div><div>Loại</div><div>Nghĩa</div></div>` +
+    DATA.vocab.map(v=>`
+    <div class="vocab-row">
+      <div class="word">${v.word}</div>
+      <div class="ipa">${v.ipa||''}</div>
+      <div><span class="type-badge">${v.type||''}</span></div>
+      <div>${v.meaning}</div>
+    </div>`).join('');
+
+  document.getElementById('btnFlash').addEventListener('click', ()=>{
+    document.getElementById('btnFlash').classList.add('active');
+    document.getElementById('btnList').classList.remove('active');
+    flash.style.display='grid'; list.style.display='none';
+  });
+  document.getElementById('btnList').addEventListener('click', ()=>{
+    document.getElementById('btnList').classList.add('active');
+    document.getElementById('btnFlash').classList.remove('active');
+    flash.style.display='none'; list.style.display='block';
+  });
+
+  document.getElementById('collocGrid').innerHTML = DATA.colloc.map(c=>`
+    <div class="colloc-card">
+      <div class="phrase">${c.phrase}</div>
+      <div class="meaning">${c.meaning}</div>
+    </div>`).join('');
+
+  const wf = document.getElementById('wfTable');
+  wf.innerHTML = `<tr><th>Noun</th><th>Verb</th><th>Adjective</th><th>Adverb</th></tr>` +
+    DATA.wordfam.map(r=>`<tr><td>${r.noun}</td><td>${r.verb}</td><td>${r.adj}</td><td>${r.adv}</td></tr>`).join('');
+}
+renderVocab();
+
+/* ---------------- GRAMMAR TAB ---------------- */
+function renderGrammar(){
+  const g = DATA.grammar;
+  const ps = g.past_simple, pc = g.past_continuous;
+  document.getElementById('gramGrid').innerHTML = `
+    <div class="gram-card">
+      <h3>${ps.name}</h3>
+      <h4>Cách dùng</h4>
+      <ul>${ps.usage.map(u=>`<li>${u}</li>`).join('')}</ul>
+      <h4>Công thức</h4>
+      <div class="formula">Khẳng định: ${ps.form.khang_dinh}</div>
+      <div class="formula">Phủ định: ${ps.form.phu_dinh}</div>
+      <div class="formula">Nghi vấn: ${ps.form.nghi_van}</div>
+      <h4>Dấu hiệu nhận biết</h4>
+      <div class="signal-chips">${ps.signal.map(s=>`<span class="signal-chip">${s}</span>`).join('')}</div>
+      <div class="gram-example">${ps.example}</div>
+    </div>
+    <div class="gram-card">
+      <h3>${pc.name}</h3>
+      <h4>Cách dùng</h4>
+      <ul>${pc.usage.map(u=>`<li>${u}</li>`).join('')}</ul>
+      <h4>Công thức</h4>
+      <div class="formula">Khẳng định: ${pc.form.khang_dinh}</div>
+      <div class="formula">Phủ định: ${pc.form.phu_dinh}</div>
+      <div class="formula">Nghi vấn: ${pc.form.nghi_van}</div>
+      <h4>Dấu hiệu nhận biết</h4>
+      <div class="signal-chips">${pc.signal.map(s=>`<span class="signal-chip">${s}</span>`).join('')}</div>
+      ${pc.examples.map(e=>`<div class="gram-example">${e}</div>`).join('')}
+    </div>`;
+}
+renderGrammar();
+
+/* ---------------- PRACTICE TAB ---------------- */
+const sectionState = {}; // id -> {submitted:bool, score:int, total:int}
+let currentSectionId = DATA.sections[0].id;
+
+function itemCount(s){
+  if(s.items) return s.items.length;
+  if(s.data && s.data.questions) return s.data.questions.length;
+  return 0;
+}
+
+function renderSideNav(){
+  const nav = document.getElementById('sideNav');
+  nav.innerHTML = DATA.sections.map(s=>{
+    const st = sectionState[s.id];
+    const total = itemCount(s);
+    let badge = `${total} câu`;
+    let badgeClass = '';
+    if(st && st.submitted){
+      badge = `${st.score}/${st.total}`;
+      if(st.score === st.total) badgeClass = 'perfect';
+    }
+    return `<button class="side-item ${s.id===currentSectionId?'active':''}" data-id="${s.id}">
+      <span class="ic">${s.icon}</span> ${s.title}
+      <span class="badge ${badgeClass}">${badge}</span>
+    </button>`;
+  }).join('');
+  nav.querySelectorAll('.side-item').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      currentSectionId = btn.dataset.id;
+      renderSideNav();
+      renderExercise();
+      document.getElementById('exPanel').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+}
+
+function optionsHtml(qid, options, prefix){
+  return `<div class="opt-grid">` + options.map(o=>`
+    <div class="opt" data-qid="${qid}" data-val="${o.label}">
+      <span class="lbl">${o.label}.</span><span>${o.html || o.text}</span>
+    </div>`).join('') + `</div>`;
+}
+
+function renderExercise(){
+  const s = DATA.sections.find(x=>x.id===currentSectionId);
+  const panel = document.getElementById('exPanel');
+  let body = '';
+
+  if(s.type === 'underline' || s.type === 'underline-plain'){
+    body = s.items.map((q,i)=>`
+      <div class="q-block" data-qtype="mcq" data-qid="${q.id}" data-answer="${q.answer}">
+        <div class="q-num">Câu ${q.id}</div>
+        ${optionsHtml(q.id, q.options)}
+        <div class="note" data-note-for="${q.id}"><span class="correct-answer-tag">Đáp án: ${q.answer}.</span> ${q.note||''}</div>
+      </div>`).join('');
+  }
+  else if(s.type === 'mcq'){
+    body = s.items.map(q=>`
+      <div class="q-block" data-qtype="mcq" data-qid="${q.id}" data-answer="${q.answer}">
+        <div class="q-num">Câu ${q.id}</div>
+        <div class="q-text">${q.text}</div>
+        ${optionsHtml(q.id, q.options)}
+        <div class="note" data-note-for="${q.id}"><span class="correct-answer-tag">Đáp án: ${q.answer}.</span> ${q.note||''}</div>
+      </div>`).join('');
+  }
+  else if(s.type === 'wordbank'){
+    const w = s.data;
+    const bankOptions = w.bank.map(b=>`<option value="${b}">${b}</option>`).join('');
+    body = `<div class="bank-shelf">${w.bank.map(b=>`<span class="bank-chip">${b}</span>`).join('')}</div>` +
+      w.questions.map(q=>`
+      <div class="q-block" data-qtype="select" data-qid="${q.id}" data-answer="${q.answer}">
+        <div class="q-num">Câu ${q.id}</div>
+        <div class="q-text">${q.text.replace('______', `<select class="blank-input" data-qid="${q.id}"><option value="">-- chọn --</option>${bankOptions}</select>`)}</div>
+        <div class="note" data-note-for="${q.id}"><span class="correct-answer-tag">Đáp án: ${q.answer}</span></div>
+      </div>`).join('');
+  }
+  else if(s.type === 'fillword'){
+    body = s.items.map(q=>`
+      <div class="q-block" data-qtype="text" data-qid="${q.id}" data-answer="${q.answer.toLowerCase()}">
+        <div class="q-num">Câu ${q.id} <span class="hint-tag">(${q.hint})</span></div>
+        <div class="q-text">${q.text.replace('______', `<input type="text" class="blank-input" data-qid="${q.id}" autocomplete="off">`)}</div>
+        <div class="note" data-note-for="${q.id}"><span class="correct-answer-tag">Đáp án: ${q.answer}</span></div>
+      </div>`).join('');
+  }
+  else if(s.type === 'fillverb'){
+    body = s.items.map(q=>{
+      let idx=0;
+      const text = q.text.replace(/______/g, ()=>`<input type="text" class="blank-input" style="width:130px" data-qid="${q.id}" data-idx="${idx++}" autocomplete="off">`);
+      return `
+      <div class="q-block" data-qtype="multitext" data-qid="${q.id}" data-answers='${JSON.stringify(q.answers)}'>
+        <div class="q-num">Câu ${q.id} <span class="hint-tag">(${q.hint})</span></div>
+        <div class="q-text">${text}</div>
+        <div class="note" data-note-for="${q.id}"><span class="correct-answer-tag">Đáp án: ${q.answers.join(' / ')}</span></div>
+      </div>`;
+    }).join('');
+  }
+  else if(s.type === 'rearrange'){
+    body = s.items.map(q=>`
+      <div class="q-block" data-qtype="mcq" data-qid="${q.id}" data-answer="${q.answer}">
+        <div class="q-num">Câu ${q.id}</div>
+        <div class="dialogue-box">${q.lines.map(l=>`<div class="dialogue-line"><b>${l[0]}:</b> ${l[1]}</div>`).join('')}</div>
+        ${optionsHtml(q.id, q.options)}
+        <div class="note" data-note-for="${q.id}"><span class="correct-answer-tag">Đáp án: ${q.answer}.</span> ${q.note||''}</div>
+      </div>`).join('');
+  }
+  else if(s.type === 'cloze'){
+    const c = s.data;
+    let counter = 1;
+    const passageHtml = c.paragraphs.map(p=>{
+      return '<p>' + p.replace(/______/g, ()=>`<b style="color:var(--gold)">(${counter++})</b>`) + '</p>';
+    }).join('');
+    body = `<div class="passage"><div class="passage-title">${c.title}</div>${passageHtml}</div>` +
+      c.questions.map(q=>`
+      <div class="q-block" data-qtype="mcq" data-qid="${q.id}" data-answer="${q.answer}">
+        <div class="q-num">Chỗ trống (${q.id})</div>
+        ${optionsHtml(q.id, q.options)}
+        <div class="note" data-note-for="${q.id}"><span class="correct-answer-tag">Đáp án: ${q.answer}.</span></div>
+      </div>`).join('');
+  }
+  else if(s.type === 'reading'){
+    const r = s.data;
+    const initials = r.title.split(' ').filter(w=>w[0]===w[0].toUpperCase()).map(w=>w[0]).slice(0,2).join('');
+    const passageHtml = r.paragraphs.map(p=>`<p>${p}</p>`).join('');
+    body = `<div class="stamp"><span class="circle">${initials}</span>${r.title}</div>
+      <div class="passage">${passageHtml}</div>` +
+      r.questions.map(q=>`
+      <div class="q-block" data-qtype="mcq" data-qid="${q.id}" data-answer="${q.answer}">
+        <div class="q-num">Câu ${q.id}</div>
+        <div class="q-text">${q.text}</div>
+        ${optionsHtml(q.id, q.options)}
+        <div class="note" data-note-for="${q.id}"><span class="correct-answer-tag">Đáp án: ${q.answer}.</span></div>
+      </div>`).join('');
+  }
+
+  panel.innerHTML = `
+    <div class="ex-head">
+      <h2>${s.icon} ${s.title}</h2>
+      <div class="score-pill" id="scorePill"></div>
+    </div>
+    <div class="ex-instruction">${s.instruction}</div>
+    <div id="qList">${body}</div>
+    <div class="actions">
+      <button class="btn btn-primary" id="submitBtn">Nộp bài</button>
+      <button class="btn btn-ghost" id="retryBtn" style="display:none;">Làm lại</button>
+    </div>`;
+
+  // option click handling
+  panel.querySelectorAll('.opt').forEach(opt=>{
+    opt.addEventListener('click', ()=>{
+      if(opt.classList.contains('disabled')) return;
+      const qid = opt.dataset.qid;
+      panel.querySelectorAll(`.opt[data-qid="${qid}"]`).forEach(o=>o.classList.remove('selected'));
+      opt.classList.add('selected');
+    });
+  });
+
+  document.getElementById('submitBtn').addEventListener('click', ()=>gradeSection(s));
+  document.getElementById('retryBtn').addEventListener('click', ()=>{
+    delete sectionState[s.id];
+    renderSideNav();
+    renderExercise();
+  });
+
+  // restore previous submission if any
+  if(sectionState[s.id] && sectionState[s.id].submitted){
+    gradeSection(s, true);
+  }
+}
+
+function gradeSection(s, silent){
+  const panel = document.getElementById('exPanel');
+  const blocks = panel.querySelectorAll('.q-block');
+  let correct = 0, total = 0;
+
+  blocks.forEach(block=>{
+    const qtype = block.dataset.qtype;
+    total++;
+    let isCorrect = false;
+
+    if(qtype === 'mcq'){
+      const qid = block.dataset.qid;
+      const answer = block.dataset.answer;
+      const selected = block.querySelector('.opt.selected');
+      const selVal = selected ? selected.dataset.val : null;
+      block.querySelectorAll('.opt').forEach(o=>{
+        o.classList.add('disabled');
+        if(o.dataset.val === answer) o.classList.add('correct');
+        else if(o === selected) o.classList.add('incorrect');
+      });
+      isCorrect = selVal === answer;
+    }
+    else if(qtype === 'select'){
+      const input = block.querySelector('select');
+      const answer = block.dataset.answer;
+      input.disabled = true;
+      isCorrect = input.value.trim().toLowerCase() === answer.toLowerCase();
+      input.classList.add(isCorrect ? 'correct' : 'incorrect');
+    }
+    else if(qtype === 'text'){
+      const input = block.querySelector('input');
+      const answer = block.dataset.answer;
+      input.disabled = true;
+      isCorrect = input.value.trim().toLowerCase() === answer.toLowerCase();
+      input.classList.add(isCorrect ? 'correct' : 'incorrect');
+    }
+    else if(qtype === 'multitext'){
+      const answers = JSON.parse(block.dataset.answers);
+      const inputs = block.querySelectorAll('input');
+      let allOk = true;
+      inputs.forEach((inp,idx)=>{
+        inp.disabled = true;
+        const ok = inp.value.trim().toLowerCase() === (answers[idx]||'').toLowerCase();
+        inp.classList.add(ok ? 'correct' : 'incorrect');
+        if(!ok) allOk = false;
+      });
+      isCorrect = allOk;
+    }
+
+    if(isCorrect) correct++;
+    const note = block.querySelector('.note');
+    if(note) note.classList.add('show');
+  });
+
+  sectionState[s.id] = {submitted:true, score:correct, total:total};
+  saveProgress();
+
+  const pill = document.getElementById('scorePill');
+  pill.textContent = `Điểm: ${correct}/${total}`;
+  pill.classList.add('show');
+  document.getElementById('submitBtn').style.display = 'none';
+  document.getElementById('retryBtn').style.display = 'inline-block';
+  renderSideNav();
+}
+
+/* ---------------- Progress persistence (per-device, no login) ---------------- */
+function saveProgress(){
+  try{ localStorage.setItem('unit1_progress', JSON.stringify(sectionState)); }catch(e){}
+}
+function loadProgress(){
+  try{
+    const raw = localStorage.getItem('unit1_progress');
+    if(raw) Object.assign(sectionState, JSON.parse(raw));
+  }catch(e){}
+}
+loadProgress();
+
+renderSideNav();
+renderExercise();
+
+</script>
+</body>
+</html>
